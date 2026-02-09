@@ -1,0 +1,21 @@
+services:
+
+  performance_metric_aware_package_builder: # handles -march= / -mtune= architecture-specific distribution
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: performance_metric_aware_package_builder
+    hostname: performance_metric_aware_package_builder.innovanon.com
+    #network_mode: host
+    volumes:
+      - performance_metric_merging_service-profiles:/profiles:ro
+      - performance_metric_aware_package_builder-staging:/staging:rw
+    restart: unless-stopped
+#    depends_on:
+#      - performance_metric_merging_service
+#      #- acng # TODO forge.sh needs to use this
+
+volumes:
+  #performance_metric_merging_service-profiles:
+  performance_metric_aware_package_builder-staging:
+
